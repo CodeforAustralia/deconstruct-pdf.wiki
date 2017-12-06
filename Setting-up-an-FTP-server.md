@@ -188,7 +188,7 @@ then exit
 ```{r, engine='bash', count_lines}
 exit
 ``` 
-7b\. You are now back to your local machine, tyr to sftp in as the **batchmail**_ user and check out where root is.
+7b\. You are now back to your local machine, try to sftp in as the **batchmail**_ user and check out where root is.
 
 
 
