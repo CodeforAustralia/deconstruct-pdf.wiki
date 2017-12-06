@@ -132,7 +132,7 @@ sudo chown batchmail:batchmail .ssh/authorized_keys`
 mv batchmail /home/ubuntu/batchmail.pem
 ```
 
-5c\. Remove the password for the _**batchmail**_ user
+5c\. Delete the password for the _**batchmail**_ user
 ```{r, engine='bash', count_lines}
 passwd -d batchmail2
 ```
