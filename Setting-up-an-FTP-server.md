@@ -108,7 +108,7 @@ it does not matter what password you give the user, we are going to delete it on
 
 5\.Now let's generate a new key for the _**batchmail**_ user to log in with. 
 
-5a\. As the first step, change into  _**batchmail**_'s home directory. **Please note this step is important** otherwise you risk overwriting the SSH keys for the user you are currently logged in as. 
+5a\. As the first step, change into  _**batchmail**_\'s home directory. **Please note this step is important** otherwise you risk overwriting the SSH keys for the user you are currently logged in as. 
 
 ```{r, engine='bash', count_lines}
 sudo cd /home/batchmail
@@ -131,6 +131,12 @@ sudo chown batchmail:batchmail .ssh/authorized_keys`
 # Now move the private key to somewhere where you can download it
 mv batchmail /home/ubuntu/batchmail.pem
 ```
+
+5c\. Remove the password for the _**batchmail**_ user
+```{r, engine='bash', count_lines}
+passwd -d batchmail2
+```
+
 6\. Download the private key and try and sftp in as the _**batchmail**_ user:-
 
 6a\. download the .pem file by using your _**ubuntu**_ user first (this is the same sftp login you had in Step 3):-
