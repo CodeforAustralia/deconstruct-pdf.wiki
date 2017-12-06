@@ -199,7 +199,7 @@ ls -l
 ``` 
 At the changed root directory, you should only see what\'s in the _**batchmail**_ user\'s home directory
 
-7d\. For good measure check that the _**batchmail**_ user is does not have ssh access
+7d\. For good measure check that the _**batchmail**_ user does not have ssh access
 ```{r, engine='bash', count_lines}
 ssh -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
 ``` 
