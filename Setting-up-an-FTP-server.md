@@ -137,9 +137,9 @@ mv batchmail /home/ubuntu/batchmail.pem
 passwd -d batchmail2
 ```
 
-6\. Download the private key and try and sftp in as the _**batchmail**_ user:-
+6\. Download the private key and try to sftp in as the _**batchmail**_ user:-
 
-6a\. download the .pem file by using your _**ubuntu**_ user first (this is the same sftp login you had in Step 3):-
+6a\. download the .pem file by using your _**ubuntu**_ user first:-
 
 ```{r, engine='bash', count_lines}
 sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
@@ -153,7 +153,7 @@ rm batchmail.pem
 exit
 ```
 
-b) Now you are back in your local environment. Try to use the private key you just downloaded to sftp as the _**batchmail**_ user:-
+6b\. Now you are back in your local environment. Try to use the private key you just downloaded to sftp as the _**batchmail**_ user:-
 
 ```{r, engine='bash', count_lines}
 sudo chmod 400  batchmail.pem
@@ -161,3 +161,23 @@ sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.co
 ```
 ![screen snapshot](https://vhstesting.com/blog/images/blog-001-002.png)
 
+7\. Finally you also need to put _**batchmail**_ user in chroot jail and disallow ssh. Following these tutorials:-
+[https://www.linode.com/docs/tools-reference/tools/limiting-access-with-sftp-jails-on-debian-and-ubuntu](https://www.linode.com/docs/tools-reference/tools/limiting-access-with-sftp-jails-on-debian-and-ubuntu)
+[https://www.digitalocean.com/community/tutorials/how-to-enable-sftp-without-shell-access-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-enable-sftp-without-shell-access-on-ubuntu-16-04) add the following lines *to /etc/ssh/sshd_config*
+
+```{r, engine='bash', count_lines}
+# Set up chroot jail for batchmail sftp user
+Match User batchmail
+ForceCommand internal-sftp
+#PasswordAuthentication yes
+ChrootDirectory /home/batchmail/ftp/incoming/
+# PermitTunnel no
+# AllowAgentForwarding no
+AllowTcpForwarding no
+X11Forwarding no
+```
+and restart the ssh deamon
+
+```{r, engine='bash', count_lines}
+sudo systemctl restart sshd
+``` 
