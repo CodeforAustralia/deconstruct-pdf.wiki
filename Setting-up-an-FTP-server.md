@@ -27,19 +27,7 @@ Try and ssh in to your machine to verify that you have the prerequisites:-
 ssh -i private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com 
 ```
 
-To get the TCP/IP address of your host use
-
-```{r, engine='bash', count_lines}
-hostname –i
-```
-
-You may just want to see the public domain of your remote machine again:-
-
-```{r, engine='bash', count_lines}
-curl http://169.254.169.254/latest/meta-data/public-hostname
-```
-
-Finally exit the ssh session:-
+Now exit the ssh session to get back to your local machine:-
 
 ```{r, engine='bash', count_lines}
 exit
