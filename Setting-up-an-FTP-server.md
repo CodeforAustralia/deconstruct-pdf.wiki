@@ -104,14 +104,14 @@ sudo adduser batchmail
 
 ![screen snapshot](https://vhstesting.com/blog/images/blog-001-003.png)
 
-Now let's generate a new key for the _**batchmail**_ user to log in with. 
+5\.Now let's generate a new key for the _**batchmail**_ user to log in with. 
 
-4a\. As the first step, change into  _**batchmail**_'s home directory. **Please note this step is important** otherwise you risk overwriting the SSH keys for the user you are currently logged in as. 
+5a\. As the first step, change into  _**batchmail**_'s home directory. **Please note this step is important** otherwise you risk overwriting the SSH keys for the user you are currently logged in as. 
 
 ```{r, engine='bash', count_lines}
 sudo cd /home/batchmail
 ```
-4b\. Generate the new key
+5b\. Generate the new key
 
 ```{r, engine='bash', count_lines}
 # Generate key and move public key to .ssh/authorized_keys
@@ -129,9 +129,9 @@ sudo chown batchmail:batchmail .ssh/authorized_keys`
 # Now move the private key to somewhere where you can download it
 mv batchmail /home/ubuntu/batchmail.pem
 ```
-5\. Download the private key and try and sftp in as the _**batchmail**_ user:-
+6\. Download the private key and try and sftp in as the _**batchmail**_ user:-
 
-a) download the .pem file by using your _**ubuntu**_ user first (this is the same sftp login you had in Step 3):-
+6a\. download the .pem file by using your _**ubuntu**_ user first (this is the same sftp login you had in Step 3):-
 
 ```{r, engine='bash', count_lines}
 sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
