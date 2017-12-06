@@ -75,8 +75,6 @@ chroot_local_user=YES
 allow_writeable_chroot=YES
 ```
 
-As the blog post states, this effectively ”keeps FTP users confined to their home directory tree.”
-
 2c\. Now restart the FTP server
 
 ```{r, engine='bash', count_lines}
