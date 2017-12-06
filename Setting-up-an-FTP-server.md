@@ -162,8 +162,8 @@ sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.co
 ![screen snapshot](https://vhstesting.com/blog/images/blog-001-002.png)
 
 7\. Finally you also need to put _**batchmail**_ user in chroot jail and disallow ssh. Following these tutorials:-
-[https://www.linode.com/docs/tools-reference/tools/limiting-access-with-sftp-jails-on-debian-and-ubuntu](https://www.linode.com/docs/tools-reference/tools/limiting-access-with-sftp-jails-on-debian-and-ubuntu)
-[https://www.digitalocean.com/community/tutorials/how-to-enable-sftp-without-shell-access-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-enable-sftp-without-shell-access-on-ubuntu-16-04) add the following lines *to /etc/ssh/sshd_config*
+[https://www.linode.com/docs/tools-reference/tools/limiting-access-with-sftp-jails-on-debian-and-ubuntu](https://www.linode.com/docs/tools-reference/tools/limiting-access-with-sftp-jails-on-debian-and-ubuntu) and
+[https://www.digitalocean.com/community/tutorials/how-to-enable-sftp-without-shell-access-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-enable-sftp-without-shell-access-on-ubuntu-16-04), add the following lines *to /etc/ssh/sshd_config*
 
 ```{r, engine='bash', count_lines}
 # Set up chroot jail for batchmail sftp user
