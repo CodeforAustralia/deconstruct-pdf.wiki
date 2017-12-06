@@ -188,7 +188,17 @@ then exit
 ```{r, engine='bash', count_lines}
 exit
 ``` 
-7b\. You are now back to your local machine, try to sftp in as the _**batchmail**_ user and check out what you can see in the root directory.
+7b\. You are now back to your local machine, try to sftp in as the _**batchmail**_ user again
+```{r, engine='bash', count_lines}
+sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
+``` 
+7c.\ Check out what you can see in the root directory.
+```{r, engine='bash', count_lines}
+pwd
+ls -l
+``` 
+At the changed root directory, you should only see what\'s in the _**batchmail**_ user\'s home directory 
 
+  
 
 
