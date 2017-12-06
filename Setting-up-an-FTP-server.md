@@ -183,7 +183,7 @@ and restart the ssh deamon
 ```{r, engine='bash', count_lines}
 sudo systemctl restart sshd
 ``` 
-and exit
+then exit
 
 ```{r, engine='bash', count_lines}
 exit
