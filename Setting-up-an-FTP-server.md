@@ -168,13 +168,13 @@ sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.co
 ```{r, engine='bash', count_lines}
 # Set up chroot jail for batchmail sftp user
 Match User batchmail
-ForceCommand internal-sftp
-#PasswordAuthentication yes
-ChrootDirectory /home/batchmail/ftp/incoming/
-# PermitTunnel no
-# AllowAgentForwarding no
-AllowTcpForwarding no
-X11Forwarding no
+    ChrootDirectory %h
+    X11Forwarding no
+    AllowTcpForwarding no
+    ForceCommand internal-sftp
+    PasswordAuthentication yes
+    PermitTunnel no
+    AllowAgentForwarding no
 ```
 and restart the ssh deamon
 
