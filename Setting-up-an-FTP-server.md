@@ -44,7 +44,9 @@ sudo apt-get update
 sudo apt-get install vsftpd
 ```
 
-2\. Following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host) edit _**/etc/vsftpd.conf**_ file
+2\. The next three steps are given here as a precautionary measure for users who will use ftp (but at this stage you are not even allowing traffic over port 21... so it's a measure to take now in case you ever do decide to let users ftp in.) This procedure effectively ”keeps FTP users confined to their home directory tree” as one blog states  ([http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host)) or keeps the users in a chroot jail (see [https://en.wikipedia.org/wiki/Chroot](https://en.wikipedia.org/wiki/Chroot))
+
+2a\. Following this guide: [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host) edit _**/etc/vsftpd.conf**_ file
  
 ```{r, engine='bash', count_lines}
 sudo vi /etc/vsftpd.conf
@@ -59,7 +61,7 @@ local_umask=022
 
 This effectively sets your permissions to 755 i.e. gives only root total permissions and read and execute (but not write) to other users including public. (Remember that umask and final permissions need to add up to 777. Since you want to set 755 permissions, you need 777 - 755 = 022 as umask.)
 
-3\. Again, following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host)
+2b\. Again, following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host)
 edit _**/etc/vsftpd.conf**_ file:- 
 
 ```{r, engine='bash', count_lines}
@@ -75,13 +77,13 @@ allow_writeable_chroot=YES
 
 As the blog post states, this effectively ”keeps FTP users confined to their home directory tree.”
 
-4\. Now restart the FTP server
+2c\. Now restart the FTP server
 
 ```{r, engine='bash', count_lines}
 sudo service vsftpd restart
 ```
 
-5\. At this point, let’s make sure you can sftp to the EC2 instance from your local machine. Initially you can use your root user _**ubuntu**_ to test this. As you are able to ssh to the EC2 instance with your _**ubuntu**_ user,  it means port 22 (also the default port for sftp) is already open and you have a private key to log in with.
+3\. At this point, let’s make sure you can sftp to the EC2 instance from your local machine. Initially you can use your root user _**ubuntu**_ to test this. As you are able to ssh to the EC2 instance with your _**ubuntu**_ user,  it means port 22 (also the default port for sftp) is already open and you have a private key to log in with.
 
 ```{r, engine='bash', count_lines}
 sftp -o IdentityFile=<login.pem> ubuntu@<your_machine>
@@ -94,7 +96,7 @@ sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.com
 ```
 ![screen snapshot](https://vhstesting.com/blog/images/blog-001-001.png)
 
-6\. Once you have made sure that you can sftp as the root user, exit and re-establish an ssh connection as that user. It is time to create a new user on the EC2 instance. In this example we are going to create a user called _**batchmail**_. 
+4\. Once you have made sure that you can sftp as the root user, exit and re-establish an ssh connection as that user. It is time to create a new user on the EC2 instance. In this example we are going to create a user called _**batchmail**_. 
 
 On the remote machine:-
 
@@ -121,7 +123,7 @@ sudo chown batchmail:batchmail .ssh/authorized_keys`
 mv batchmail /home/ubuntu/batchmail.pem
 ```
 
-7\. Following this guide:  
+5\. Following this guide:  
 [https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04) create a directory for the new user to have as an ftp directory:-
 
 ```{r, engine='bash', count_lines}
@@ -157,4 +159,3 @@ sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.co
 ```
 ![screen snapshot](https://vhstesting.com/blog/images/blog-001-002.png)
 
-Hopefully you have succeeded at the first try.
