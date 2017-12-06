@@ -199,7 +199,12 @@ ls -l
 ``` 
 At the changed root directory, you should only see what\'s in the _**batchmail**_ user\'s home directory
 
-8\. Additionally, you may want to restrict write access to a certain directory in the _**batchmail**_ user\'s home directory. Let's say you only want the _**batchmail**_ user to only be able to write to /home/batchmail/ftp/incoming. 
+7d\. For good measure check that the _**batchmail**_ user is does not have ssh access
+```{r, engine='bash', count_lines}
+ssh -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
+``` 
+
+8\. Additionally, you may want to restrict write access to a certain directory in the _**batchmail**_ user\'s home directory. Let's say you only want the _**batchmail**_ user to only be able to write to _**/home/batchmail/ftp/incoming**_ directory. 
 
 8a\. Quit out of your sftp session and ssh back in as the _**ubuntu**_ admin user. Now change permissions:-
 
@@ -209,6 +214,7 @@ sudo chmod -R 755 /home/batchmail
 sudo chown batchmail:batchmail /home/batchmail/ftp/incoming  
 ```
 Exit out of the session and sftp back as the _**batchmail**_ user. Try to upload a file to the various directories. 
+
 
   
 
