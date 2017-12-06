@@ -104,7 +104,7 @@ sudo adduser batchmail
 
 ![screen snapshot](https://vhstesting.com/blog/images/blog-001-003.png)
 
-it does not matter what password you give the user, we are going to delete it once we have generated an RSA 2048 bit key for the _**batchmail**_ user.
+It does not matter what password you give the user, we are going to delete it once we have generated an RSA 2048 bit key for the _**batchmail**_ user.
 
 5\.Now let's generate a new key for the _**batchmail**_ user to log in with. 
 
