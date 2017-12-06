@@ -32,6 +32,7 @@ Now exit the ssh session to get back to your local machine:-
 ```{r, engine='bash', count_lines}
 exit
 ```
+
 ![screen snapshot](https://vhstesting.com/blog/images/blog-001-004.png)
 
 **Recipe**
