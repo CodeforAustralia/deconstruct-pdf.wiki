@@ -33,8 +33,6 @@ Now exit the ssh session to get back to your local machine:-
 exit
 ```
 
-![screen snapshot](https://vhstesting.com/blog/images/blog-001-004.png)
-
 **Recipe**
 
 1\. Install the vsftpd FTP Server, it comes as an apt package in Ubuntu. Log in via ssh to your AWS EC2 instance as the root user, _**ubuntu**_ (as in the previous step)  and install the package:-
