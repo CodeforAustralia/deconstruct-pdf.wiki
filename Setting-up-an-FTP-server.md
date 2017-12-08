@@ -129,7 +129,7 @@ sudo chown batchmail:batchmail .ssh
 sudo chown batchmail:batchmail .ssh/authorized_keys`
 
 # Now move the private key to somewhere where you can download it
-mv batchmail /home/ubuntu/batchmail.pem
+sudo mv batchmail /home/ubuntu/batchmail.pem
 ```
 
 5c\. Delete the password for the _**batchmail**_ user
@@ -214,6 +214,8 @@ sudo chmod -R 755 /home/batchmail
 sudo chown batchmail:batchmail /home/batchmail/ftp/incoming  
 ```
 Exit out of the session and sftp back as the _**batchmail**_ user. Try to upload a file to the various directories. 
+
+8b\. Try to shh in as the _**batchmail**_ user (you should not be allowed to.)
 
 
   
