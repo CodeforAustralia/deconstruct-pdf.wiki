@@ -111,13 +111,13 @@ It does not matter what password you give the user, we are going to delete it on
 5a\. As the first step, change into  _**batchmail**_\'s home directory. **Please note this step is important** otherwise you risk overwriting the SSH keys for the user you are currently logged in as. 
 
 ```{r, engine='bash', count_lines}
-sudo cd /home/batchmail
+cd /home/batchmail
 ```
 5b\. Generate the new key
 
 ```{r, engine='bash', count_lines}
 # Generate key and move public key to .ssh/authorized_keys
-sudo cd /home/batchmail
+cd /home/batchmail
 sudo ssh-keygen -f batchmail
 sudo mkdir .ssh
 sudo mv batchmail.pub .ssh/authorized_keys
@@ -126,7 +126,7 @@ sudo mv batchmail.pub .ssh/authorized_keys
 sudo chmod 700 .ssh
 sudo chmod 600 .ssh/authorized_keys
 sudo chown batchmail:batchmail .ssh
-sudo chown batchmail:batchmail .ssh/authorized_keys`
+sudo chown batchmail:batchmail .ssh/authorized_keys
 
 # Now move the private key to somewhere where you can download it
 sudo mv batchmail /home/ubuntu/batchmail.pem
@@ -134,7 +134,7 @@ sudo mv batchmail /home/ubuntu/batchmail.pem
 
 5c\. Delete the password for the _**batchmail**_ user
 ```{r, engine='bash', count_lines}
-passwd -d batchmail2
+passwd -d batchmail
 ```
 
 6\. Download the private key and try to sftp in as the _**batchmail**_ user:-
@@ -218,9 +218,3 @@ Exit out of the session and sftp back as the _**batchmail**_ user. Try to upload
 8b\. Try to shh in as the _**batchmail**_ user (you should not be allowed to.)
 
 ![screen snapshot](https://github.com/CodeforAustralia/vhs/blob/master/public/blog/images/blog-001-006.png)
-
-
-
-  
-
-
